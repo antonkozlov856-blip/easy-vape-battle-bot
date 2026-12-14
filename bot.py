@@ -430,33 +430,43 @@ async def stats(update: Update, context: ContextTypes.DEFAULT_TYPE):
     )
 
 def main():
+
     if not BOT_TOKEN:
+
         raise RuntimeError("Укажи BOT_TOKEN в переменных окружения.")
-    if not RENDER_EXTERNAL_URL or not WEBHOOK_PATH or not WEBHOOK_SECRET:
-        raise RuntimeError(
-            "Для Render задай RENDER_EXTERNAL_URL, WEBHOOK_PATH и WEBHOOK_SECRET."
-        )
+
     init_db()
+
     app = Application.builder().token(BOT_TOKEN).build()
+
     app.add_handler(CommandHandler("start", start))
+
     app.add_handler(CommandHandler("admin", admin_help))
+
     app.add_handler(CommandHandler("adminid", adminid))
+
     app.add_handler(CommandHandler("award", award))
+
     app.add_handler(CommandHandler("teamaward", teamaward))
+
     app.add_handler(CommandHandler("teams", teams))
+
     app.add_handler(CommandHandler("stats", stats))
+
     app.add_handler(CallbackQueryHandler(callbacks))
+
     app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, text_handler))
-    log.info("EASY VAPE Battle bot starting in webhook mode")
-    app.run_webhook(
-        listen="0.0.0.0",
-        port=PORT,
-        url_path=WEBHOOK_PATH,
-        webhook_url=f"{RENDER_EXTERNAL_URL}/{WEBHOOK_PATH}",
-        secret_token=WEBHOOK_SECRET,
+
+    log.info("EASY VAPE Battle bot starting in polling mode")
+
+    app.run_polling(
+
         allowed_updates=Update.ALL_TYPES,
+
         drop_pending_updates=True,
+
     )
 
 if __name__ == "__main__":
+
     main()
