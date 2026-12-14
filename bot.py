@@ -429,7 +429,7 @@ async def stats(update: Update, context: ContextTypes.DEFAULT_TYPE):
         f"📊 Статистика\nУчастников: {users}\nПопыток теста: {attempts}\nВсего баллов: {total}"
     )
 
-def main():
+async def main():
 
     if not BOT_TOKEN:
 
@@ -457,9 +457,11 @@ def main():
 
     app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, text_handler))
 
-    log.info("EASY VAPE Battle bot starting in polling mode")
+    await app.initialize()
 
-    app.run_polling(
+    await app.start()
+
+    await app.updater.start_polling(
 
         allowed_updates=Update.ALL_TYPES,
 
@@ -467,6 +469,8 @@ def main():
 
     )
 
+    log.info("EASY VAPE Battle bot started")
+
 if __name__ == "__main__":
 
-    main()
+    asyncio.run(main())
