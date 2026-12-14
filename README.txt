@@ -1,36 +1,36 @@
-EASY VAPE BATTLE — Telegram bot starter
+EASY VAPE BATTLE — Render Web Service package
 
-1) Create a private repository or upload these files to your VPS.
-2) Install Docker, or use Python 3.12+.
-3) Set environment variables:
+This starter is limited to general workplace conduct, customer service,
+age-check compliance, privacy, and team coordination. It intentionally
+does not include instructions for using, consuming, recommending, or selling
+nicotine/tobacco products.
+
+1) Upload these files to the GitHub repository root.
+2) In Render, create a Python 3 Web Service connected to this repository.
+3) Build Command: pip install -r requirements.txt
+4) Start Command: python bot.py
+5) Add environment variables in Render:
    BOT_TOKEN = token from BotFather (keep secret)
-   ADMIN_IDS = comma-separated Telegram numeric IDs of you and management
-4) Run:
-   docker build -t easy-vape-battle .
-   docker run -d --restart unless-stopped --name easy-vape-battle \
-     -e BOT_TOKEN='YOUR_TOKEN' -e ADMIN_IDS='YOUR_ID,MANAGER_ID' \
-     -v $(pwd)/data:/app/data -e DB_PATH=/app/data/battle.sqlite3 \
-     easy-vape-battle
+   ADMIN_IDS = comma-separated Telegram numeric IDs of authorized admins
+   RENDER_EXTERNAL_URL = https://YOUR-SERVICE-NAME.onrender.com
+   WEBHOOK_PATH = a long random path containing only letters, numbers, _ or -
+   WEBHOOK_SECRET = a random secret token (letters, numbers, _ or -)
+   PORT = 10000 (Render normally supplies PORT automatically)
 
-For local Python run:
-   pip install -r requirements.txt
-   export BOT_TOKEN='YOUR_TOKEN'
-   export ADMIN_IDS='YOUR_ID,MANAGER_ID'
-   python bot.py
-
-Get a numeric Telegram ID by messaging the bot /adminid.
-Add the IDs to ADMIN_IDS and restart the bot.
+Important hosting limitations:
+- Render free web services can spin down when idle; this is not guaranteed 24/7.
+- The local SQLite database on a free instance may be lost when the service
+  restarts or is redeployed. Do not use this setup for permanent scoring until
+  an external persistent database is connected.
+- Never share BOT_TOKEN or WEBHOOK_SECRET in screenshots or chats.
+- If BOT_TOKEN is exposed, revoke it with BotFather and replace it.
+- Add admin Telegram IDs using /adminid, then place them in ADMIN_IDS and redeploy.
 
 Commands:
  /start — register / open menu
  /adminid — show your Telegram numeric ID
  /admin — admin help
- /award ID POINTS REASON — manual points
- /stats — statistics
-
-Important:
-- Never post your bot token in chats or screenshots.
-- If a token is exposed, revoke it with BotFather and replace it.
-- This starter quiz covers safe workplace conduct, customer service and compliance.
-- It does not contain product-use or nicotine-sales instructions.
-- Before a company-wide launch, confirm local legal requirements and internal policies.
+ /award ID POINTS REASON — personal points (admins only)
+ /teamaward STORE_NAME POINTS REASON — team points (admins only)
+ /teams — store leaderboard
+ /stats — statistics (admins only)
